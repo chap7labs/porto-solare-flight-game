@@ -12,6 +12,7 @@ export function sampleTerrainHeight(x, z) {
   h = Math.max(
     h,
     islandBlob(x, z, -325, -830, 215, 170, 94, 0.025),
+    islandBlob(x, z, -245, -670, 56, 48, 38, 0.052),
     islandBlob(x, z, -205, -792, 84, 68, 18, 0.01),
     islandBlob(x, z, -188, -545, 58, 54, 34, 0.045),
     islandBlob(x, z, -225, -575, 48, 44, 24, 0.05),
@@ -19,6 +20,7 @@ export function sampleTerrainHeight(x, z) {
     islandBlob(x, z, 235, -380, 50, 46, 66, 0.054),
     islandBlob(x, z, 375, -620, 210, 190, 108, 0.028),
     islandBlob(x, z, 285, -510, 112, 100, 54, 0.034),
+    islandBlob(x, z, 255, -565, 58, 50, 44, 0.055),
     islandBlob(x, z, -295, 185, 138, 120, 66, 0.035),
     islandBlob(x, z, 335, -105, 104, 92, 62, 0.045),
     islandBlob(x, z, -45, -1180, 160, 125, 76, 0.03)

@@ -1,21 +1,22 @@
-import { AIRCRAFT_SPEC, FLAP_STAGES, MPS_TO_FPM, MPS_TO_KNOTS } from './config.js';
+import { AIRCRAFT_SPEC, AIRFRAMES, FLAP_STAGES, MPS_TO_FPM, MPS_TO_KNOTS } from './config.js';
 import { clamp, computeAircraftBasis, lerp, radToDeg, wrapDeg } from './math3d.js';
 import { checkTerrainAndArchCollision, getHarborRunway, getThermals } from './world.js';
 import { sampleWindVector } from './weather.js';
 
-export function createAircraftState(upgrades = {}) {
+export function createAircraftState(upgrades = {}, airframeId = 'mail') {
   const hullLevel = upgrades['reinforced-floats'] || 0, tankLevel = upgrades['pressurized-tank'] || 0;
-  const hullMax = AIRCRAFT_SPEC.baseHullMax + hullLevel * 25;
+  const frame = AIRFRAMES.find((a) => a.id === airframeId) || AIRFRAMES[0];
+  const hullMax = AIRCRAFT_SPEC.baseHullMax + hullLevel * 25 + frame.hullBonus;
   return {
     pos: [0, 38, -110], vel: [0, 0, -58], heading: 0, pitch: 0.02, roll: 0, speed: 58, throttle: 0.76,
-    flapIndex: 0, flapsDeg: 0, fuel: 100, hull: hullMax, hullMax,
-    waterTank: 0, waterTankMax: AIRCRAFT_SPEC.baseWaterCap + tankLevel * 40,
+    flapIndex: 0, flapsDeg: 0, fuel: 100, hull: hullMax, hullMax, airframeId: frame.id,
+    waterTank: 0, waterTankMax: AIRCRAFT_SPEC.baseWaterCap + tankLevel * 40 + frame.tankBonus,
     propAngle: 0, scarfPhase: 0, aoaDeg: 2.5, vsiFpm: 0,
     airspeedKts: 58 * MPS_TO_KNOTS, altitudeFt: 38 * 3.28084, headingDeg: 0,
     stallWarning: false, onWater: false, scooping: false, dropping: false,
     crashed: false, crashReason: '', landed: false, lastLandingGrade: null,
     aileronInput: 0, elevatorInput: 0, rudderInput: 0,
-    thrustMultiplier: 1 + (upgrades['radial-turbo'] || 0) * 0.18,
+    thrustMultiplier: (1 + (upgrades['radial-turbo'] || 0) * 0.18) * frame.thrustMul,
     scoopRateMultiplier: 1 + tankLevel * 0.35,
   };
 }

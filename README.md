@@ -4,18 +4,14 @@
 [![Rank](https://make.fun/badge/best-flight-game-20261126-0057/chap7labs/porto-solare-flight-game/rank.svg)](https://make.fun/c/best-flight-game-20261126-0057)
 [![Reward](https://make.fun/badge/best-flight-game-20261126-0057/chap7labs/porto-solare-flight-game/reward.svg)](https://make.fun/c/best-flight-game-20261126-0057)
 
-An original zero-dependency WebGL2 and Canvas 2D stylized Mediterranean seaplane flight game set across a sunlit Adriatic limestone archipelago. Pilot the **Savoia-Solare S-24** twin-float biplane through the Great Sea Arch, skim turquoise coves to scoop seawater onto island pine wildfires, and guide twilight squall approaches onto illuminated buoy water-runways.
+An original zero-dependency WebGL2 and Canvas 2D stylized Mediterranean seaplane flight game set across a sunlit Adriatic limestone archipelago. Pilot three selectable **Savoia-Solare S-24** twin-float biplane configurations (`ADRIATIC MAIL`, `FIREBOMBER`, `CORSA RACER`) across 8 distinct sorties featuring aerial ring runs, seawater scooping and wildfire bombing, twilight PAPI storm approaches, and precision harbor buoy landings.
 
 ## Key Systems
 
-- **Custom WebGL2 + GLSL ES 3.00 Rendering Pipeline:** Dedicated atmospheric sky scattering, multi-scale Fresnel ocean waves with shoreline foam and beacon reflections, sunlit Adriatic karst cliffs and terracotta harbor architecture, clearcoat aircraft shading, and additive/translucent FX.
-- **Aerodynamic Flight & Water-Touchdown Physics:** Lift, induced/parasitic drag, flaps (`0 deg`, `15 deg`, `30 deg`), stall threshold, crosswind drift, golden thermal updrafts, pontoon buoyancy planing, water scooping, fuel management, and touchdown grading (`S / A / B / C`).
-- **Four Sortie Missions & Hangar Refit:**
-  1. **01 Sea-Arch Express (`GOLDEN`):** High-speed golden-hour aerial ring circuit threading the limestone Sea Arch and harbor bay.
-  2. **02 Monte Pino Wildfire (`FIRE`):** Low-altitude water scoop and aerial firefighting pass over pine-ridge smoke plumes.
-  3. **03 Twilight Squall Approach (`STORM`):** Gusting 18 KT crosswind final guided by PAPI glide-slope lights and floating harbor buoys.
-  4. **04 Adriatic Harbor Mail (`DUSK`):** Archipelago island-hop and harbor quay precision splashdown delivery.
-- **3D Italian Flying-Boat Cockpit + Peripheral Chase HUD:** Recessed brass gauges, artificial horizon, sloped mechanical throttle/drop quadrant, trim wheel, compass tape, nautical archipelago minimap, and procedural Web Audio synthesizer.
+- **Custom WebGL2 + GLSL ES 3.00 World Pipeline:** Procedural limestone strata and Mediterranean maquis foliage terrain shader, multi-scale Fresnel ocean waves with shoreline foam and boat shadows, sculpted dual-layer karst mountains with multi-band aerial perspective, painted `I-SOLA` wing registration livery, spinning propeller motion blur, and additive/translucent FX.
+- **Aerodynamic Flight & Water-Touchdown Physics:** Lift, induced/parasitic drag, flaps (`0 deg`, `15 deg`, `30 deg`), stall threshold, crosswind drift, thermal updrafts, pontoon buoyancy planing, water scooping, fuel burn, and touchdown grading (`S / A / B / C`).
+- **8 Playable Sorties & 3 Airframes (`Hangar Refit`):** `01 Sea-Arch Express`, `02 Monte Pino Wildfire`, `03 Twilight Squall PAPI`, `04 Adriatic Harbor Mail`, `05 Lighthouse Canyon Slalom`, `06 Dawn Fog Scoop`, `07 Mistral Crosswind Rescue`, and `08 Grand Adriatic Circuit`.
+- **Backlit 3D Cockpit + Moving-Map GPS MFD:** Recessed backlit 6-pack aviation gauges, glowing Adriatic moving-map GPS drop-target display, mechanical throttle/water-drop quadrant, and peripheral chase HUD with Web Audio synthesis.
 
 ## Controls
 

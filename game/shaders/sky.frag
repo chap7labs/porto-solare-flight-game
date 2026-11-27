@@ -22,24 +22,14 @@ float hash21(vec2 p) {
 }
 
 float noise2(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
+  vec2 i = floor(p), f = fract(p);
   f = f * f * (3.0 - 2.0 * f);
-  float a = hash21(i);
-  float b = hash21(i + vec2(1.0, 0.0));
-  float c = hash21(i + vec2(0.0, 1.0));
-  float d = hash21(i + vec2(1.0, 1.0));
-  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x), mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
 float fbm(vec2 p) {
-  float v = 0.0;
-  float a = 0.5;
-  for (int i = 0; i < 4; i++) {
-    v += a * noise2(p);
-    p = p * 2.05 + vec2(13.7, 7.3);
-    a *= 0.5;
-  }
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 4; i++) { v += a * noise2(p); p = p * 2.05 + vec2(13.7, 7.3); a *= 0.5; }
   return v;
 }
 
@@ -66,7 +56,6 @@ void main() {
   float sunDisc = smoothstep(0.9986, 0.9995, dot(ray, sunDir)) * mix(1.25, 0.45, uStormMix);
   col += uSunColor * (mieGlow + coreGlow + sunDisc);
 
-  // High-altitude atmospheric cirrus wisps
   if (ray.y > 0.015) {
     vec2 cloudUv = ray.xz / (ray.y + 0.14) * 1.35 + vec2(uTime * 0.008, uTime * 0.004);
     float wisp = fbm(cloudUv * 2.2);
@@ -76,12 +65,12 @@ void main() {
     col = mix(col, wispCol, wispMask * mix(0.32, 0.55, uStormMix));
   }
 
-  // Distant storm sheet lightning flash in twilight squall
   if (uLightning > 0.001) {
     float boltSide = smoothstep(-0.3, 0.7, ray.x * 0.7 + ray.z * 0.5);
     float flashGlow = uLightning * boltSide * exp(-abs(ray.y - 0.12) * 5.5);
-    col += vec3(0.68, 0.78, 1.0) * flashGlow * 0.95;
+    col += vec3(0.68, 0.78, 1.0) * flashGlow * 1.15;
   }
 
+  col += (hash21(gl_FragCoord.xy) - 0.5) / 160.0;
   fragColor = vec4(col, 1.0);
 }

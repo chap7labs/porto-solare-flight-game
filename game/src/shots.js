@@ -17,9 +17,10 @@ export function applyDeterministicShot(shotName, state, ui) {
     weather.time = 12.4;
     startMission(mission, 'ring-run');
     mission.currentRingIndex = 3;
-    mission.combo = 3;
+    mission.combo = 4;
+    mission.lastRingPts = 450;
     mission.timerSec = 102;
-    mission.statusBanner = 'GATE 4 OF 8 • x3 COMBO';
+    mission.statusBanner = 'GATE 4 OF 8 • x4 COMBO';
     ac.pos = [-46, 52, -205];
     ac.heading = degToRad(352);
     ac.pitch = degToRad(-3.0);

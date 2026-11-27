@@ -14,6 +14,7 @@ uniform vec3 uSunColor;
 uniform vec3 uHorizonColor;
 uniform float uTime;
 uniform float uStormMix;
+uniform float uLightning;
 uniform float uMode;
 
 float hash21(vec2 p) {
@@ -44,6 +45,10 @@ void main() {
     vec3 cloudBot = mix(vec3(0.75, 0.69, 0.76), vec3(0.11, 0.11, 0.20), uStormMix);
     vec3 cloudCol = mix(cloudBot, cloudTop, smoothstep(-0.35, 0.55, ndotl) * 0.60 + topMask * 0.40);
     cloudCol += uSunColor * pow(max(dot(-V, L), 0.0), 5.0) * mix(0.24, 0.34, uStormMix);
+    if (uLightning > 0.01) {
+      float boltProx = exp(-length(vWorldPos.xz - vec2(235.0, -1180.0)) * 0.0028);
+      cloudCol += vec3(0.62, 0.80, 1.0) * uLightning * boltProx * (0.38 + (1.0 - topMask) * 0.78);
+    }
     float fog = 1.0 - exp(-length(uCamPos - vWorldPos) * 0.00018);
     fragColor = vec4(mix(cloudCol, uHorizonColor, clamp(fog, 0.0, 0.75)), vAlpha);
     return;
@@ -59,7 +64,6 @@ void main() {
 
   vec2 uv = vQuadUv;
 
-  // uMode == 3: Additive tapered wildfire flame tongues + sparks
   if (uMode >= 2.5 && uMode < 3.5) {
     float t = clamp((uv.y + 1.0) * 0.5, 0.0, 1.0);
     float sway = sin(uTime * 11.0 + uv.y * 4.5 + vWorldPos.x * 0.4) * 0.18 * t;
@@ -76,25 +80,24 @@ void main() {
     return;
   }
 
-  // uMode == 4: High-definition downward-streaking frothy water curtains & falling droplets
   if (uMode >= 3.5) {
     float t = clamp((uv.y + 1.0) * 0.5, 0.0, 1.0);
-    float widthTap = mix(1.0, 0.54, t);
+    float widthTap = mix(1.0, 0.44, t);
     float dx = uv.x / widthTap;
-    float s1 = noise2(vec2(uv.x * 9.0 + vWorldPos.x * 0.05, uv.y * 1.8 + uTime * 11.0));
-    float s2 = noise2(vec2(uv.x * 18.0 - vWorldPos.z * 0.04, uv.y * 2.6 + uTime * 14.0));
-    float s3 = noise2(vec2(uv.x * 32.0 + vWorldPos.y * 0.06, uv.y * 3.8 + uTime * 17.0));
-    float streak = pow(clamp(s1 * 0.45 + s2 * 0.35 + s3 * 0.25, 0.0, 1.0), 1.35);
-    float spray = smoothstep(0.55, -0.85, uv.y) * 0.28;
-    float env = smoothstep(1.0, 0.14, abs(dx)) * smoothstep(-1.0, -0.62, uv.y) * smoothstep(1.0, 0.62, uv.y);
-    float alpha = vAlpha * env * clamp(0.28 + streak * 0.85 + spray, 0.0, 1.0);
+    float s1 = noise2(vec2(uv.x * 10.0 + vWorldPos.x * 0.05, uv.y * 1.6 + uTime * 11.0));
+    float s2 = noise2(vec2(uv.x * 22.0 - vWorldPos.z * 0.04, uv.y * 2.8 + uTime * 14.0));
+    float s3 = noise2(vec2(uv.x * 36.0 + vWorldPos.y * 0.06, uv.y * 4.0 + uTime * 17.0));
+    float streak = pow(clamp(s1 * 0.44 + s2 * 0.36 + s3 * 0.24, 0.0, 1.0), 1.60);
+    float spray = smoothstep(0.35, -0.88, uv.y) * 0.22;
+    float sideFade = smoothstep(1.0, 0.42, abs(dx) + (0.5 - s1) * 0.24);
+    float env = sideFade * smoothstep(-1.0, -0.52, uv.y) * smoothstep(1.0, 0.28, uv.y);
+    float alpha = vAlpha * env * clamp(0.06 + streak * 0.66 + spray * 0.70, 0.0, 0.64);
     if (alpha < 0.03) discard;
-    vec3 wCol = mix(vec3(0.76, 0.94, 1.0), vec3(1.0, 1.0, 0.98), clamp(streak + 0.15, 0.0, 1.0));
-    fragColor = vec4(wCol * vColor, clamp(alpha, 0.0, 0.96));
+    vec3 wCol = mix(vec3(0.60, 0.88, 0.98), vec3(0.92, 0.97, 1.0), clamp(streak * 0.88, 0.0, 1.0));
+    fragColor = vec4(wCol * vColor, alpha);
     return;
   }
 
-  // uMode == 2: Soft radial/wispy billboard sprites (smoke, steam, spray, halos)
   float r = length(uv);
   if (r > 1.0) discard;
   float n1 = noise2(uv * 2.6 + vec2(vWorldPos.x * 0.06, uTime * 1.1));
